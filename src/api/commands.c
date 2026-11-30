@@ -20,6 +20,7 @@
 #include <config.h>
 
 #define TAGMASK                 ((1 << LENGTH(tags)) - 1)
+#define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 void
 incnmaster(const Arg *arg) {
@@ -194,4 +195,12 @@ shiftview(const Arg *arg) {
 		           | selmon->tagset[selmon->seltags] << (LENGTH(tags) - 1 + arg->i);
 
 	view(&shifted);
+}
+
+void
+dsendmsg(char *msg, const Arg *arg) {
+	if (strcmp(msg, "spawn") == 0)
+		spawn(&(Arg) SHCMD(arg->v));
+	else if (strcmp(msg, "kill") == 0)
+		killclient(arg);
 }

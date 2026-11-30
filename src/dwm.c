@@ -1,3 +1,4 @@
+#include "types/args.h"
 #define DWM_CONFIG_LAYOUTS
 #include <config.h>
 
@@ -13,12 +14,17 @@
 #include <api/util.h>
 #include <global.h>
 #include <local/lifecycle.h>
+#include <api/commands.h>
 
 int
 main(int argc, char *argv[]) {
 	if (argc == 2 && !strcmp("-v", argv[1]))
 		die("dwm-"VERSION);
-	else if (argc != 1)
+	else if (argc > 2 && !strcmp("msg", argv[1])) {
+		//sendmsg(argv[2], &(Arg) { .v = argv[3] });
+		//die("message sended");
+		die("...");
+	} else if (argc != 1)
 		die("usage: dwm [-v]");
 	if (!setlocale(LC_CTYPE, "") || !XSupportsLocale())
 		fputs("warning: no locale support\n", stderr);
