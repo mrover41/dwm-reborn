@@ -203,4 +203,9 @@ dsendmsg(char *msg, const Arg *arg) {
 		spawn(&(Arg) SHCMD(arg->v));
 	else if (strcmp(msg, "kill") == 0)
 		killclient(arg);
+	else if (strcmp(msg, "die") == 0)
+		die("userspace command");
+	/*else if (strcmp(msg, "layout") == 0)
+		if (arg->v == "next")
+			setlayout(&(Arg) { .v = &layouts[selmon->sellt + 1] ? &layouts[selmon->sellt + 1] : &layouts[selmon->sellt] });*/
 }
