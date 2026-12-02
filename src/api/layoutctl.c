@@ -14,7 +14,7 @@ cyclelayout(const Arg *arg) {
 	if (!selmon)
 		return;
 
-	n = (int)layoutcount();
+	n = (int)layouts_len;
 	if (n <= 0)
 		return;
 

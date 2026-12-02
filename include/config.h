@@ -73,13 +73,11 @@ const Layout layouts[] = { //see include/types/monitor.h
 	//{ "[@]",    spiral,     NULL,        NULL,       NULL,   NULL,            NULL, NULL },
 };
 
-size_t
-layoutcount(void) {
-	return sizeof layouts / sizeof layouts[0];
-}
+size_t layouts_len = sizeof(layouts) / sizeof(layouts[0]);
+
 #else
 extern const Layout layouts[];
-size_t layoutcount(void);
+extern size_t layouts_len;
 #endif
 
 /* key definitions */

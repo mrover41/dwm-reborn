@@ -17,6 +17,7 @@
 #include <local/client_stack.h>
 #include <local/client_state.h>
 
+#include <macros.h>
 #include <config.h>
 
 #define TAGMASK                 ((1 << LENGTH(tags)) - 1)
@@ -205,7 +206,16 @@ dsendmsg(char *msg, const Arg *arg) {
 		killclient(arg);
 	else if (strcmp(msg, "die") == 0)
 		die("userspace command");
-	/*else if (strcmp(msg, "layout") == 0)
-		if (arg->v == "next")
-			setlayout(&(Arg) { .v = &layouts[selmon->sellt + 1] ? &layouts[selmon->sellt + 1] : &layouts[selmon->sellt] });*/
+
+	else if (strcmp(msg, "layout") == 0) {
+		if (strcmp((const char *)arg->v, "next") == 0) {
+			size_t next_idx = selmon->sellt + 1;
+			if (next_idx >= layouts_len) next_idx = 0;
+			setlayout(&(Arg) { .v = &layouts[next_idx] });
+		} else if (strcmp((const char *)arg->v, "prev") == 0) {
+			size_t next_idx = selmon->sellt - 1;
+			if (next_idx < 0) next_idx = layouts_len;	
+			setlayout(&(Arg) { .v = &layouts[next_idx] });
+		}
+	}
 }
