@@ -1,3 +1,4 @@
+#include "types/args.h"
 #include <api/commands.h>
 
 #include <string.h>
@@ -208,14 +209,14 @@ dsendmsg(char *msg, const Arg *arg) {
 		die("userspace command");
 
 	else if (strcmp(msg, "layout") == 0) {
+		static size_t layout_index = 0;
 		if (strcmp((const char *)arg->v, "next") == 0) {
-			size_t next_idx = selmon->sellt + 1;
-			if (next_idx >= layouts_len) next_idx = 0;
-			setlayout(&(Arg) { .v = &layouts[next_idx] });
+			layout_index ++;
+			if (layout_index >= layouts_len) layout_index = 0;
 		} else if (strcmp((const char *)arg->v, "prev") == 0) {
-			size_t next_idx = selmon->sellt - 1;
-			if (next_idx < 0) next_idx = layouts_len;	
-			setlayout(&(Arg) { .v = &layouts[next_idx] });
+			layout_index --;
+			if (layout_index < 0) layout_index = layouts_len;
 		}
+		setlayout(&(Arg) { .v = &layouts[layout_index] });
 	}
 }
