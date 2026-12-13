@@ -7,6 +7,7 @@
 #include <local/geometry.h>
 #include <local/monitor.h>
 #include <local/client.h>
+#include <local/focus.h>
 #include <global.h>
 
 long
@@ -58,6 +59,7 @@ setfullscreen(Client *c, int fullscreen) {
 		c->h = c->oldh;
 		resizeclient(c, c->x, c->y, c->w, c->h);
 		arrange(c->mon);
+		warppointer(selmon->sel);
 	}
 }
 

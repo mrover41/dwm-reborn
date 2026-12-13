@@ -4,6 +4,7 @@
 #include <config.h>
 #include <macros.h>
 #include <local/client_stack.h>
+#include <local/focus.h>
 #include <local/monitor.h>
 
 void
@@ -52,5 +53,6 @@ movestack(const Arg *arg) {
 			selmon->clients = selmon->sel;
 
 		arrange(selmon);
+		warppointer(selmon->sel);
 	}
 }

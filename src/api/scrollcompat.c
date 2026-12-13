@@ -49,6 +49,7 @@ scrollmax(const Arg *arg)
 		e->expanded = 1;
 	}
 	arrange(selmon);
+	warppointer(selmon->sel);
 }
 
 void
@@ -65,6 +66,7 @@ scratchpush(const Arg *arg)
 		view(&(Arg){ .ui = scratchprevtag });
 	focus(NULL);
 	arrange(selmon);
+	warppointer(selmon->sel);
 }
 
 void
@@ -83,6 +85,7 @@ scratchshow(const Arg *arg)
 		view(&(Arg){ .ui = scratchprevtag });
 		focus(c);
 		arrange(selmon);
+		warppointer(selmon->sel);
 	} else {
 		view(&(Arg){ .ui = scratchtag });
 	}
@@ -144,6 +147,7 @@ cyclefocus(const Arg *arg)
 	if (target && target != selmon->sel) {
 		focus(target);
 		arrange(selmon); /* scrolltile recomputes the visible page here */
+		warppointer(selmon->sel);
 		restack(target->mon);
 	}
 }
@@ -180,12 +184,14 @@ resizeby(const Arg *arg)
 			e->savedwf = e->wf;
 		}
 		arrange(selmon);
+		warppointer(selmon->sel);
 	} else {
 		if (dw)
 			selmon->mfact = MAX(0.05, MIN(0.95, selmon->mfact + (dw > 0 ? 0.05 : -0.05)));
 		if (dh)
 			selmon->nmaster = MAX(0, selmon->nmaster + (dh > 0 ? 1 : -1));
 		arrange(selmon);
+		warppointer(selmon->sel);
 	}
 	drawbar(selmon);
 }

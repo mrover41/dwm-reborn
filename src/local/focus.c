@@ -5,11 +5,13 @@
 #include <local/client_state.h>
 #include <local/client_stack.h>
 #include <local/lifecycle.h>
+#include <local/geometry.h>
 #include <local/client.h>
 #include <local/bar.h>
 
 #include <enums/colorscheme.h>
 
+#include <api/util.h>
 #include <macros.h>
 #include <global.h>
 
@@ -29,7 +31,7 @@ focus(Client *c) {
 		grabbuttons(c, 1);
 		XSetWindowBorder(dpy, c->win, scheme[SchemeSel][ColBorder].pixel);
 		setfocus(c);
-		XWarpPointer(dpy, None, c->win, 0, 0, 0, 0, c->w / 2, c->h / 2);
+		//XWarpPointer(dpy, None, c->win, 0, 0, 0, 0, c->w / 2, c->h / 2);
 	} else {
 		XSetInputFocus(dpy, root, RevertToPointerRoot, CurrentTime);
 		XDeleteProperty(dpy, root, netatom[NetActiveWindow]);
@@ -57,6 +59,31 @@ unfocus(Client *c, int setfocus) {
 		XSetInputFocus(dpy, root, RevertToPointerRoot, CurrentTime);
 		XDeleteProperty(dpy, root, netatom[NetActiveWindow]);
 	}
+}
+
+void
+warppointer(Client *c) {
+	Monitor *m;
+	int x1, y1, x2, y2;
+
+	if (!c || !(m = c->mon))
+		return;
+
+	x1 = MAX(c->x, m->wx);
+	y1 = MAX(c->y, m->wy);
+	x2 = MIN(c->x + WIDTH(c), m->wx + m->ww);
+	y2 = MIN(c->y + HEIGHT(c), m->wy + m->wh);
+
+	if (x1 > x2 || y1 > y2) {
+		x1 = x2 = MIN(MAX(c->x + c->w / 2, m->wx), m->wx + m->ww - 1);
+		y1 = y2 = MIN(MAX(c->y + c->h / 2, m->wy), m->wy + m->wh - 1);
+	}
+
+	//if (getrootptr(&gx, &gy) && gx >= x1 && gx <= x2 && gy >= y1 && gy <= y2)
+	//	return;
+
+	XWarpPointer(dpy, None, root, 0, 0, 0, 0,
+	             x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2);
 }
 
 Client *

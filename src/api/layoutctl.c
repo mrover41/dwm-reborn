@@ -5,6 +5,7 @@
 #include <global.h>
 #include <config.h>
 #include <local/bar.h>
+#include <local/focus.h>
 #include <local/monitor.h>
 
 void
@@ -36,8 +37,9 @@ cyclelayout(const Arg *arg) {
 	selmon->lt[selmon->sellt] = &layouts[idx];
 	strncpy(selmon->ltsymbol, layouts[idx].symbol, sizeof selmon->ltsymbol);
 
-	if (selmon->sel)
+	if (selmon->sel) {
 		arrange(selmon);
-	else
+		warppointer(selmon->sel);
+	} else
 		drawbar(selmon);
 }

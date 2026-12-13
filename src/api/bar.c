@@ -1,6 +1,7 @@
 #include <api/bar.h>
 
 #include <local/bar.h>
+#include <local/focus.h>
 #include <local/monitor.h>
 
 #include <global.h>
@@ -11,4 +12,5 @@ togglebar(const Arg *arg) {
 	updatebarpos(selmon);
 	XMoveResizeWindow(dpy, selmon->barwin, selmon->wx, selmon->by, selmon->ww, bh);
 	arrange(selmon);
+	warppointer(selmon->sel);
 }

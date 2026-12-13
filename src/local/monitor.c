@@ -15,13 +15,19 @@ void
 arrange(Monitor *m) {
 	if (m)
 		showhide(m->stack);
-	else for (m = mons; m; m = m->next)
-		showhide(m->stack);
+	else 
+		for (m = mons; m; m = m->next)
+			showhide(m->stack);
 	if (m) {
 		arrangemon(m);
 		restack(m);
-	} else for (m = mons; m; m = m->next)
-		arrangemon(m);
+		//warppointer(m->sel);
+	} else {
+		for (m = mons; m; m = m->next)
+			arrangemon(m);
+		/*if (selmon)
+			warppointer(selmon->sel);*/
+	}
 }
 
 void
@@ -77,6 +83,7 @@ sendmon(Client *c, Monitor *m) {
 		resizeclient(c, m->mx, m->my, m->mw, m->mh);
 	focus(NULL);
 	arrange(NULL);
+	warppointer(selmon->sel);
 }
 
 Monitor *

@@ -92,7 +92,7 @@ extern size_t layouts_len;
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[]   = { "sh", "-c", "rofi -show drun -theme ~/.config/rofi/launcher.rasi", NULL };
 static const char *termcmd[]    = { "kitty", NULL }; /* Поменяй на свой терминал */
-static const char *filemgrcmd[] = { "nautilus", NULL };
+static const char *filemgrcmd[] = { "doublecmd", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
@@ -115,6 +115,7 @@ static const Key keys[] = {
 	/* workspaces: Mod+1..0 view, Mod+Ctrl+1..0 toggle, Mod+Shift+1..0 move */
 	{ MODKEY,                       XK_Up,         shiftview,       {.i = -1 } },
 	{ MODKEY,                       XK_Down,       shiftview,       {.i = +1 } },
+	{ MODKEY,                       XK_A,          shiftview,       {.ui = 1 << 10 } },
 	TAGKEYS(XK_1, 0)
 	TAGKEYS(XK_2, 1)
 	TAGKEYS(XK_3, 2)
@@ -137,7 +138,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_s,          setlayout,       {.v = &layouts[0]} },
 	{ MODKEY,                       XK_t,          setlayout,       {.v = &layouts[1]} },
 	{ MODKEY,                       XK_f,          togglefloating,  {0} },
-	{ MODKEY,                       XK_space,      togglefocusmode, {0} },
+	// { MODKEY,                       XK_space,      togglefocusmode, {0} },
 	{ MODKEY,                       XK_F11,        togglefullscr,   {0} },
 	{ MODKEY,                       XK_r,          toggleresizemode,{0} },
 

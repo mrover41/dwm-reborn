@@ -130,6 +130,7 @@ manage(Window w, XWindowAttributes *wa)
 		unfocus(selmon->sel, 0);
 	c->mon->sel = c;
 	arrange(c->mon);
+	warppointer(selmon->sel);
 	XMapWindow(dpy, c->win);
 	focus(NULL);
 }
@@ -161,6 +162,7 @@ unmanage(Client *c, int destroyed)
 	focus(NULL);
 	updateclientlist();
 	arrange(m);
+	warppointer(selmon->sel);
 }
 
 int

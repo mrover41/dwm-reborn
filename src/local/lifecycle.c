@@ -118,7 +118,10 @@ runautostart(void)
 		return;
 	}
 	if (access(path, X_OK) == 0)
-		system(path);
+		if (fork() == 0) {
+			execl("/bin/sh", "sh", "-c", path, NULL);
+			_exit(127);
+		} 
 
 	if (sprintf(path, "%s/%s", pathpfx, autostartsh) <= 0) {
 		free(path);
@@ -126,7 +129,10 @@ runautostart(void)
 		return;
 	}
 	if (access(path, X_OK) == 0)
-		system(strcat(path, " &"));
+		if (fork() == 0) {
+			execl("/bin/sh", "sh", "-c", strcat(path, " &"), NULL);
+			_exit(127);
+		}
 
 	free(pathpfx);
 	free(path);

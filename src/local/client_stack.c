@@ -68,6 +68,7 @@ pop(Client *c) {
 	attach(c);
 	focus(c);
 	arrange(c->mon);
+	warppointer(selmon->sel);
 }
 
 void

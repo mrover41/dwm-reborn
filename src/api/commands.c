@@ -28,6 +28,7 @@ void
 incnmaster(const Arg *arg) {
 	selmon->nmaster = MAX(selmon->nmaster + arg->i, 0);
 	arrange(selmon);
+	warppointer(selmon->sel);
 }
 
 void
@@ -57,9 +58,10 @@ setlayout(const Arg *arg) {
 	if (arg && arg->v)
 		selmon->lt[selmon->sellt] = (Layout *)arg->v;
 	strncpy(selmon->ltsymbol, selmon->lt[selmon->sellt]->symbol, sizeof selmon->ltsymbol);
-	if (selmon->sel)
+	if (selmon->sel) {
 		arrange(selmon);
-	else
+		warppointer(selmon->sel);
+	} else
 		drawbar(selmon);
 }
 
@@ -74,6 +76,7 @@ setmfact(const Arg *arg) {
 		return;
 	selmon->mfact = f;
 	arrange(selmon);
+	warppointer(selmon->sel);
 }
 
 void
@@ -103,6 +106,7 @@ tag(const Arg *arg) {
 		selmon->sel->tags = arg->ui & TAGMASK;
 		focus(NULL);
 		arrange(selmon);
+		warppointer(selmon->sel);
 	}
 }
 
@@ -124,6 +128,8 @@ togglefloating(const Arg *arg) {
 		resize(selmon->sel, selmon->sel->x, selmon->sel->y,
 			selmon->sel->w, selmon->sel->h, 0);
 	arrange(selmon);
+	if (!selmon->sel->isfloating)
+		warppointer(selmon->sel);
 }
 
 void
@@ -143,6 +149,7 @@ toggletag(const Arg *arg) {
 		selmon->sel->tags = newtags;
 		focus(NULL);
 		arrange(selmon);
+		warppointer(selmon->sel);
 	}
 }
 
@@ -154,6 +161,7 @@ toggleview(const Arg *arg) {
 		selmon->tagset[selmon->seltags] = newtagset;
 		focus(NULL);
 		arrange(selmon);
+		warppointer(selmon->sel);
 	}
 }
 
@@ -166,6 +174,7 @@ view(const Arg *arg) {
 		selmon->tagset[selmon->seltags] = arg->ui & TAGMASK;
 	focus(NULL);
 	arrange(selmon);
+	warppointer(selmon->sel);
 }
 
 void
@@ -182,11 +191,6 @@ zoom(const Arg *arg) {
 void
 shiftview(const Arg *arg) {
 	Arg shifted;
-	Client *c;
-	unsigned int tagmask = 0;
-
-	for (c = selmon->clients; c; c = c->next)
-		tagmask |= c->tags;
 
 	/* cycle workspaces only; the last tag is the scratchpad */
 	if (arg->i > 0)
