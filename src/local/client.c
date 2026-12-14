@@ -242,7 +242,13 @@ wintoclient(Window w) {
 void
 showhide(Client *c) {
 	if (!c)
+        return;
+
+	if (c->mon->lt[c->mon->sellt]->showhide) {
+		c->mon->lt[c->mon->sellt]->showhide(c);
 		return;
+	}
+
 	if (ISVISIBLE(c)) {
 		/* show clients top down */
 		XMoveWindow(dpy, c->win, c->x, c->y);

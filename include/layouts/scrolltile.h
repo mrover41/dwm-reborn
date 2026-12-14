@@ -16,3 +16,5 @@ void scrollremove(Client *c);
 
 void attachaside(Client *);
 void attachlast(Client *);
+
+void showhidevertical(Client *);

@@ -55,4 +55,5 @@ struct Layout {
 	void (*detachstack)(Client *);
 	void (*pop)(Client *);
 	void (*restack)(Monitor *);
+	void (*showhide)(Client *c);
 };

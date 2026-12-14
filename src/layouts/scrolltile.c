@@ -7,10 +7,14 @@
 #include <local/geometry.h>
 #include <local/handlers.h>
 
+#include <global.h>
+
 #include <macros.h>
 
 static int scrollx = 0; /* horizontal offset of the ribbon in pixels */
 static struct ScrollEnt *scrollents;
+
+static int tag_index(uint);
 
 struct ScrollEnt *
 scrollent(Client *c) {
@@ -109,4 +113,35 @@ attachlast(Client *c) {
 	for (pp = &c->mon->clients; *pp; pp = &(*pp)->next);
 	*pp = c;
 	c->next = NULL;
+}
+
+void
+showhidevertical(Client *c) {
+	if (!c)
+		return;
+
+	if (ISVISIBLE(c)) {
+		/* show clients top down */
+		XMoveWindow(dpy, c->win, c->x, c->y);
+		if ((!c->mon->lt[c->mon->sellt]->arrange || c->isfloating) && !c->isfullscreen)
+			resize(c, c->x, c->y, c->w, c->h, 0);
+		showhidevertical(c->snext);
+	} else {
+		/* hide clients bottom up */
+		showhidevertical(c->snext);
+		if (tag_index(c->mon->tagset[c->mon->seltags]) > tag_index(c->tags))
+			XMoveWindow(dpy, c->win, c->x, -HEIGHT(c));
+		else
+			XMoveWindow(dpy, c->win, c->x, c->mon->my + c->mon->mh);
+	}
+}
+
+static int
+tag_index(uint mask) {
+    int i = 0;
+
+    for (; mask; i++, mask >>= 1)
+        if (mask & 1)
+            return i;
+    return 0;
 }

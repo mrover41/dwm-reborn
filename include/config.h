@@ -64,13 +64,13 @@ static const int refreshrate = 144;  /* refresh rate (per second) for client mov
 #include <types/monitor.h>
 #ifdef DWM_CONFIG_LAYOUTS
 const Layout layouts[] = { //see include/types/monitor.h
-	/*symbol      layout      attach       push_focus  detach  detach_stack     pop   restack*/
-	{ ">>>",      scrolltile, attachaside, NULL,       NULL,   NULL,            NULL, NULL },
-	{ "[]=",      tile,       NULL,        NULL,       NULL,   NULL,            NULL, NULL },
-	{ "[\\]",     dwindle,    NULL,        NULL,       NULL,   NULL,            NULL, NULL },
-	//{ "><>",    NULL,       NULL,        NULL,       NULL,   NULL,            NULL, NULL },
-	//{ "[M]",    monocle,    NULL,        NULL,       NULL,   NULL,            NULL, NULL },
-	//{ "[@]",    spiral,     NULL,        NULL,       NULL,   NULL,            NULL, NULL },
+	/*symbol      layout      attach       push_focus  detach  detach_stack     pop   restack showhide*/
+	{ ">>>",      scrolltile, attachaside, NULL,       NULL,   NULL,            NULL, NULL,   showhidevertical },
+	{ "[]=",      tile,       NULL,        NULL,       NULL,   NULL,            NULL, NULL,   NULL 			   },
+	{ "[\\]",     dwindle,    NULL,        NULL,       NULL,   NULL,            NULL, NULL,   NULL 			   },
+	//{ "><>",    NULL,       NULL,        NULL,       NULL,   NULL,            NULL, NULL,   NULL 			   },
+	//{ "[M]",    monocle,    NULL,        NULL,       NULL,   NULL,            NULL, NULL,   NULL 			   },
+	//{ "[@]",    spiral,     NULL,        NULL,       NULL,   NULL,            NULL, NULL,   NULL 			   },
 };
 
 size_t layouts_len = sizeof(layouts) / sizeof(layouts[0]);
