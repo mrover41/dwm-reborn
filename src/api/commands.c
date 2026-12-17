@@ -1,6 +1,9 @@
 #include "types/args.h"
 #include <api/commands.h>
 
+#include <X11/Xlib.h>
+#include <X11/Xatom.h>
+
 #include <string.h>
 #include <unistd.h>
 #include <sys/types.h>
@@ -124,12 +127,16 @@ togglefloating(const Arg *arg) {
 	if (selmon->sel->isfullscreen) /* no support for fullscreen windows */
 		return;
 	selmon->sel->isfloating = !selmon->sel->isfloating || selmon->sel->isfixed;
-	if (selmon->sel->isfloating)
+	if (selmon->sel->isfloating) {
 		resize(selmon->sel, selmon->sel->x, selmon->sel->y,
 			selmon->sel->w, selmon->sel->h, 0);
-	arrange(selmon);
-	if (!selmon->sel->isfloating)
+		set_disable_animations(dpy, selmon->sel->win, 1);
+		arrange(selmon);
+	} else {
+		set_disable_animations(dpy, selmon->sel->win, 0);
+		arrange(selmon);
 		warppointer(selmon->sel);
+	}
 }
 
 void
@@ -223,4 +230,13 @@ dsendmsg(char *msg, const Arg *arg) {
 		}
 		setlayout(&(Arg) { .v = &layouts[layout_index] });
 	}
+}
+
+void set_disable_animations(Display *dpy, Window win, int disable) {
+    Atom atom = XInternAtom(dpy, "_DISABLE_ANIMATIONS", False);
+    unsigned long val = disable ? 1UL : 0UL;
+
+    XChangeProperty(dpy, win, atom, XA_CARDINAL, 32,
+                    PropModeReplace, (const unsigned char *)&val, 1);
+    XFlush(dpy);
 }

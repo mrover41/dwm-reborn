@@ -2,6 +2,8 @@
 
 #include <types/args.h>
 
+#include <X11/Xlib.h>
+
 void incnmaster(const Arg *arg);
 void killclient(const Arg *arg);
 void quit(const Arg *arg);
@@ -19,3 +21,4 @@ void zoom(const Arg *arg);
 void shiftview(const Arg *arg);
 void cyclelayout(const Arg *arg);
 void dsendmsg(char *, const Arg *arg);
+void set_disable_animations(Display *, Window, int);
