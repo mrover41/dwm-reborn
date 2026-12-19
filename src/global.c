@@ -11,6 +11,7 @@ int sw, sh;
 int lrpad;
 unsigned int numlockmask = 0;
 char stext[256];
+char ctext[256];
 int (*xerrorxlib)(Display *, XErrorEvent *) = NULL;
 
 Cur *cursor[CurLast] = {0};

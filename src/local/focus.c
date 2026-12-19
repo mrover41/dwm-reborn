@@ -29,7 +29,7 @@ focus(Client *c) {
 		detachstack(c);
 		push_focus(c);
 		grabbuttons(c, 1);
-		XSetWindowBorder(dpy, c->win, scheme[SchemeSel][ColBorder].pixel);
+		XSetWindowBorder(dpy, c->win, scheme[SchemeSel][ColBorder].pixel | 0xff000000UL);
 		setfocus(c);
 		//XWarpPointer(dpy, None, c->win, 0, 0, 0, 0, c->w / 2, c->h / 2);
 	} else {

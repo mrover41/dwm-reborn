@@ -93,6 +93,15 @@ Configuration
 All user configuration is in `include/config.h`. Rebuild and reinstall after
 editing it.
 
+### Status bar
+
+The right side shows battery capacity (`BAT`, `+` while charging), CPU load,
+used RAM (in percent) and the load average; the centre shows the
+currently playing track. All of it is collected inside dwm (`src/local/status.c`) every two
+seconds, so no external status bar script is needed. The track is read via
+`playerctl` or from mpv's IPC socket; if no player is running, the centre is
+empty. `xsetroot -name` no longer changes the right side of the bar.
+
 ### Layouts
 
 The `layouts[]` array stays in `config.h`. It is wrapped in a guard so that

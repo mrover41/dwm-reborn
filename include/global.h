@@ -16,6 +16,7 @@ extern int sw, sh;
 extern int lrpad;
 extern unsigned int numlockmask;
 extern char stext[256];
+extern char ctext[256];
 extern int (*xerrorxlib)(Display *, XErrorEvent *);
 
 #include <types/cursor.h>

@@ -17,6 +17,7 @@
 #include <local/monitor.h>
 #include <local/geometry.h>
 #include <local/bar.h>
+#include <local/status.h>
 #include <local/lifecycle.h>
 #include <local/focus.h>
 #include <local/handlers.h>
@@ -77,6 +78,7 @@ cleanup(void) {
 void
 run(void) {
 	XEvent ev;
+	int timeout;
 
 	struct pollfd pfds[2];
 
@@ -98,7 +100,8 @@ run(void) {
 				handler[ev.type](&ev);
 		}
 
-		if (poll(pfds, 2, -1) < 0) {
+		timeout = status_timeout();
+		if (poll(pfds, 2, timeout) < 0) {
 			if (errno == EINTR)
 				continue;
 			perror("poll");
@@ -107,6 +110,8 @@ run(void) {
 
 		if (pfds[1].revents & POLLIN)
 			handle_ipc_socket(pfds[1].fd);
+		if (status_timeout() == 0)
+			status_update();
 	}
 }
 
@@ -162,7 +167,7 @@ setup(void) {
 		scheme[i] = drw_scm_create(drw, colors[i], 3);
 	/* init bars */
 	updatebars();
-	updatestatus();
+	status_init();
 	/* supporting window for NetWMCheck */
 	wmcheckwin = XCreateSimpleWindow(dpy, root, 0, 0, 1, 1, 0, 0, 0);
 	XChangeProperty(dpy, wmcheckwin, netatom[NetWMCheck], XA_WINDOW, 32,

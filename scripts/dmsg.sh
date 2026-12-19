@@ -12,4 +12,4 @@ if [ "$#" -lt 2 ]; then
 	exit 1
 fi
 
-printf "$*\n" | timeout -k 1 1 nc -U "$sock"
+printf '%s\n' "$*" | timeout -k 1 1 nc -U "$sock"
