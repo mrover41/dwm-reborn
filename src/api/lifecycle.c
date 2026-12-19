@@ -18,6 +18,7 @@
 #include <local/geometry.h>
 #include <local/bar.h>
 #include <local/status.h>
+#include <local/nowplaying.h>
 #include <local/lifecycle.h>
 #include <local/focus.h>
 #include <local/handlers.h>
@@ -80,7 +81,8 @@ run(void) {
 	XEvent ev;
 	int timeout;
 
-	struct pollfd pfds[2];
+	struct pollfd pfds[3];
+	int nfd = 2;
 
 	pfds[0].fd = ConnectionNumber(dpy);
 	pfds[0].events = POLLIN;
@@ -88,20 +90,21 @@ run(void) {
 	pfds[1].fd = setup_socket();
 	pfds[1].events = POLLIN;
 
+	pfds[2].fd = nowplaying_fd();
+	pfds[2].events = POLLIN;
+
+	if (pfds[2].fd >= 0)
+		nfd = 3;
+
 	XSync(dpy, False);
 	while (running) {
-	    /* main event loop */
-		/*while (!XNextEvent(dpy, &ev))
-			if (handler[ev.type])
-				handler[ev.type](&ev);*/
-
 		while (running && XPending(dpy) > 0) {
 			if (!XNextEvent(dpy, &ev) && handler[ev.type])
 				handler[ev.type](&ev);
 		}
 
 		timeout = status_timeout();
-		if (poll(pfds, 2, timeout) < 0) {
+		if (poll(pfds, nfd, timeout) < 0) {
 			if (errno == EINTR)
 				continue;
 			perror("poll");
@@ -110,6 +113,10 @@ run(void) {
 
 		if (pfds[1].revents & POLLIN)
 			handle_ipc_socket(pfds[1].fd);
+		if (nfd == 3 && (pfds[2].revents & (POLLIN | POLLHUP))) {
+			nowplaying_collect();
+			drawbar(selmon);
+		}
 		if (status_timeout() == 0)
 			status_update();
 	}

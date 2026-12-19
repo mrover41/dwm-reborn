@@ -23,9 +23,11 @@ drawbar(Monitor *m) {
 	if (!m->showbar)
 		return;
 
+	drw_setscheme(drw, scheme[SchemeNorm]);
+	drw_rect(drw, 0, 0, m->ww, bh, 1, 1);
+
 	/* draw status first so it can be overdrawn by tags later */
 	if (m == selmon) { /* status is only drawn on selected monitor */
-		drw_setscheme(drw, scheme[SchemeNorm]);
 		tw = TEXTW(stext) - lrpad + 2; /* 2px right padding */
 		drw_text(drw, m->ww - tw, 0, tw, bh, 0, stext, 0);
 	}
@@ -50,20 +52,19 @@ drawbar(Monitor *m) {
 	drw_setscheme(drw, scheme[SchemeNorm]);
 	x = drw_text(drw, x, 0, w, bh, lrpad / 2, m->ltsymbol, 0);
 
-	/* current track is centred between the tags and the right status */
 	if (m == selmon && ctext[0]) {
 		int avail = m->ww - tw - x;
 
-		cw = TEXTW(ctext) - lrpad + 2;
+		cw = TEXTW(ctext) - lrpad + lrpad / 2;
 		if (cw > avail - bh)
-			cw = avail - bh; /* keep at least bh for the window title */
+			cw = avail - bh;
 		if (cw > 0)
 			cx = x + (avail - cw) / 2;
 		else
 			cw = 0;
 	}
 
-	if ((w = (cw ? cx : m->ww - tw) - x) > bh) {
+	if ((w = m->ww - tw - x) > bh) {
 		if (m->sel) {
 			drw_setscheme(drw, scheme[m == selmon ? SchemeSel : SchemeNorm]);
 			drw_text(drw, x, 0, w, bh, lrpad / 2, m->sel->name, 0);
@@ -76,7 +77,7 @@ drawbar(Monitor *m) {
 	}
 	if (cw) {
 		drw_setscheme(drw, scheme[SchemeNorm]);
-		drw_text(drw, cx, 0, cw, bh, 0, ctext, 0);
+		drw_text(drw, cx, 0, cw, bh, lrpad / 4, ctext, 0);
 	}
 	drw_map(drw, m->barwin, 0, 0, m->ww, bh);
 }

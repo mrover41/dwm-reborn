@@ -57,6 +57,7 @@ void
 handle_ipc_socket(int srv_fd) {
 	int cfd;
 	char buf[256];
+	int fl;
 
 	do {
 		cfd = accept(srv_fd, NULL, NULL);
@@ -67,8 +68,18 @@ handle_ipc_socket(int srv_fd) {
 			perror("accept");
 		return;
 	}
+	fl = fcntl(cfd, F_GETFL, 0);
+	if (fl >= 0)
+		fcntl(cfd, F_SETFL, fl | O_NONBLOCK);
 
 	ssize_t n;
+	{
+		struct pollfd pfd = { .fd = cfd, .events = POLLIN };
+		if (poll(&pfd, 1, 100) <= 0) {
+			close(cfd);
+			return;
+		}
+	}
 	do {
 		n = read(cfd, buf, sizeof(buf) - 1);
 	} while (n < 0 && errno == EINTR);
